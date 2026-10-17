@@ -1,3 +1,11 @@
+flux-tools (2.0.2) unstable; urgency=medium
+
+  * Use consistent application descriptions in fbliveapp installation prompts.
+  * Update the application-description translations for all eight languages.
+  * Synchronize manual-page and gettext release metadata.
+
+ -- crims0n <crims0n@minios.dev>  Sun, 18 Oct 2026 00:19:11 +0300
+
 flux-tools (2.0.1) unstable; urgency=medium
 
   * Require libglib2.0-bin with gio launch support or libgtk-3-bin so

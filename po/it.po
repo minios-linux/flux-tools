@@ -5,10 +5,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: flux-tools 2.0.1\n"
+"Project-Id-Version: flux-tools 2.0.2\n"
 "Report-Msgid-Bugs-To: support@minios.dev\n"
-"POT-Creation-Date: 2026-09-10 16:45+0300\n"
-"PO-Revision-Date: 2026-09-10 13:46+0000\n"
+"POT-Creation-Date: 2026-10-18 00:15+0300\n"
+"PO-Revision-Date: 2026-10-17 21:16+0000\n"
 "Last-Translator: crims0n <crims0n@minios.dev>, 2024.\n"
 "Language-Team: Italian\n"
 "Language: it\n"
@@ -144,40 +144,40 @@ msgid "Firefox is a free and open source browser."
 msgstr "Firefox è un browser libero e open source."
 
 #: bin/fbliveapp:72
-msgid "MiniOS Installer allows you to install MiniOS on the media."
-msgstr "L'installatore MiniOS permette di installare MiniOS sul supporto."
+msgid "MiniOS Installer is a tool for installing MiniOS on storage media."
+msgstr "Installatore MiniOS è uno strumento per installare MiniOS sui supporti di memorizzazione."
 
 #: bin/fbliveapp:83
-msgid "MiniOS Configurator allows you to configure MiniOS."
-msgstr "Il configuratore MiniOS permette di configurare MiniOS."
+msgid "MiniOS Configurator is a tool for configuring MiniOS."
+msgstr "Configuratore MiniOS è uno strumento per configurare MiniOS."
 
 #: bin/fbliveapp:94
-msgid "MiniOS Session Manager allows you to manage persistent sessions."
-msgstr "Il gestore delle sessioni MiniOS consente di gestire le sessioni persistenti."
+msgid "MiniOS Session Manager is a tool for managing persistent sessions."
+msgstr "Gestore sessioni MiniOS è uno strumento per la gestione delle sessioni persistenti."
 
 #: bin/fbliveapp:104
-msgid "MiniOS Kernel Manager allows you to manage Linux kernels."
-msgstr "Il gestore dei kernel MiniOS consente di gestire i kernel Linux."
+msgid "MiniOS Kernel Manager is a tool for managing Linux kernels."
+msgstr "Gestore kernel MiniOS è uno strumento per la gestione dei kernel Linux."
 
 #: bin/fbliveapp:114
-msgid "Inspect, create and manage MiniOS modules."
-msgstr "Ispeziona, crea e gestisci i moduli MiniOS."
+msgid "MiniOS Module Manager is a tool for inspecting, creating and managing MiniOS modules."
+msgstr "Gestore moduli MiniOS è uno strumento per ispezionare, creare e gestire i moduli MiniOS."
 
 #: bin/fbliveapp:124
-msgid "Build a verified MiniOS image with system, boot, layer, and session customization"
-msgstr "Crea un'immagine MiniOS verificata con personalizzazione di sistema, avvio, layer e sessione"
+msgid "MiniOS Image Builder is a tool for building verified MiniOS images with system, boot, layer and session customization."
+msgstr "Generatore di immagini MiniOS è uno strumento per creare immagini MiniOS verificate con personalizzazione di sistema, boot, layer e sessione."
 
 #: bin/fbliveapp:134
-msgid "Install applications and build MiniOS modules"
-msgstr "Installa applicazioni e crea moduli MiniOS"
+msgid "MiniOS Store is a tool for installing applications and building MiniOS modules."
+msgstr "Negozio di applicazioni MiniOS è uno strumento per installare applicazioni e creare moduli MiniOS."
 
 #: bin/fbliveapp:144
-msgid "Browse the local MiniOS documentation"
-msgstr "Sfoglia la documentazione locale MiniOS"
+msgid "MiniOS Help is a viewer for the local MiniOS documentation."
+msgstr "Guida MiniOS è un visualizzatore per la documentazione locale MiniOS."
 
 #: bin/fbliveapp:155
-msgid "Write disk images, format, or wipe drives"
-msgstr "Scrivi immagini disco, formatta o elimina unità"
+msgid "Drive Utility is a tool for writing disk images, formatting and wiping drives."
+msgstr "Utilità disco è uno strumento per scrivere immagini disco, formattare e cancellare drive."
 
 #: bin/fbliveapp:176
 msgid "Unsupported application"

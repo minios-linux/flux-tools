@@ -69,7 +69,7 @@ fi
 
 if [ "$1" = "minios-installer" ]; then
    NAME="$(gettext "MiniOS Installer")"
-   ABOUT="$(gettext "MiniOS Installer allows you to install MiniOS on the media.")"
+   ABOUT="$(gettext "MiniOS Installer is a tool for installing MiniOS on storage media.")"
    EXECUTABLE="/usr/bin/minios-installer"
    PREINSTALL="apt update"
    INSTALL="apt install --yes minios-installer"
@@ -80,7 +80,7 @@ fi
 
 if [ "$1" = "minios-configurator" ]; then
    NAME="$(gettext "MiniOS Configurator")"
-   ABOUT="$(gettext "MiniOS Configurator allows you to configure MiniOS.")"
+   ABOUT="$(gettext "MiniOS Configurator is a tool for configuring MiniOS.")"
    EXECUTABLE="/usr/bin/minios-configurator"
    PREINSTALL="apt update"
    INSTALL="apt install --yes minios-configurator"
@@ -91,7 +91,7 @@ fi
 
 if [ "$1" = "minios-session-manager" ]; then
    NAME="$(gettext "MiniOS Session Manager")"
-   ABOUT="$(gettext "MiniOS Session Manager allows you to manage persistent sessions.")"
+   ABOUT="$(gettext "MiniOS Session Manager is a tool for managing persistent sessions.")"
    EXECUTABLE="/usr/bin/minios-session-manager"
    PREINSTALL="apt update"
    INSTALL="apt install --yes minios-session-manager"
@@ -101,7 +101,7 @@ fi
 
 if [ "$1" = "minios-kernel-manager" ]; then
    NAME="$(gettext "MiniOS Kernel Manager")"
-   ABOUT="$(gettext "MiniOS Kernel Manager allows you to manage Linux kernels.")"
+   ABOUT="$(gettext "MiniOS Kernel Manager is a tool for managing Linux kernels.")"
    EXECUTABLE="/usr/bin/minios-kernel-manager"
    PREINSTALL="apt update"
    INSTALL="apt install --yes minios-kernel-manager"
@@ -111,7 +111,7 @@ fi
 
 if [ "$1" = "minios-module-manager" ]; then
    NAME="$(gettext "MiniOS Module Manager")"
-   ABOUT="$(gettext "Inspect, create and manage MiniOS modules.")"
+   ABOUT="$(gettext "MiniOS Module Manager is a tool for inspecting, creating and managing MiniOS modules.")"
    EXECUTABLE="/usr/bin/minios-module-manager"
    PREINSTALL="apt update"
    INSTALL="apt install --yes minios-module-manager"
@@ -121,7 +121,7 @@ fi
 
 if [ "$1" = "minios-image-builder" ]; then
    NAME="$(gettext "MiniOS Image Builder")"
-   ABOUT="$(gettext "Build a verified MiniOS image with system, boot, layer, and session customization")"
+   ABOUT="$(gettext "MiniOS Image Builder is a tool for building verified MiniOS images with system, boot, layer and session customization.")"
    EXECUTABLE="/usr/bin/minios-image-builder"
    PREINSTALL="apt update"
    INSTALL="apt install --yes minios-image-builder"
@@ -131,7 +131,7 @@ fi
 
 if [ "$1" = "minios-store" ]; then
    NAME="$(gettext "MiniOS Store")"
-   ABOUT="$(gettext "Install applications and build MiniOS modules")"
+   ABOUT="$(gettext "MiniOS Store is a tool for installing applications and building MiniOS modules.")"
    EXECUTABLE="/usr/bin/minios-store-launcher"
    PREINSTALL="apt update"
    INSTALL="apt install --yes minios-store minios-store-gui"
@@ -141,7 +141,7 @@ fi
 
 if [ "$1" = "minios-help" ]; then
    NAME="$(gettext "MiniOS Help")"
-   ABOUT="$(gettext "Browse the local MiniOS documentation")"
+   ABOUT="$(gettext "MiniOS Help is a viewer for the local MiniOS documentation.")"
    EXECUTABLE="/usr/bin/minios-help"
    PREINSTALL="apt update"
    INSTALL="apt install --yes minios-help"
@@ -152,7 +152,7 @@ fi
 
 if [ "$1" = "driveutility" ]; then
    NAME="$(gettext "Drive Utility")"
-   ABOUT="$(gettext "Write disk images, format, or wipe drives")"
+   ABOUT="$(gettext "Drive Utility is a tool for writing disk images, formatting and wiping drives.")"
    EXECUTABLE="/usr/bin/driveutility"
    PREINSTALL="apt update"
    INSTALL="apt install --yes driveutility"
