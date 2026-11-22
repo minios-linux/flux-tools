@@ -5,7 +5,7 @@ Source: <https://github.com/minios-linux/flux-tools>
 Files: *
 Copyright:
  2017-2024 Tomas Matejicek <https://slax.org>
- 2020-2024 crims0n <crims0n@minios.dev>
+ 2020-2026 crims0n <crims0n@minios.dev>
 License: GPL-2+
  This package is free software; you can redistribute it and/or modify
  it under the terms of the GNU General Public License as published by
@@ -41,3 +41,14 @@ License: GPL-2+
  .
  On Debian systems, the complete text of the GNU General
  Public License version 2 can be found in "/usr/share/common-licenses/GPL-2".
+
+Files: etc/xlunch/minios-focus.ini
+Copyright: 2026 Tomas Matejicek
+           2026 MiniOS Developers
+License: GPL-3+
+ This profile is based on the upstream xlunch Focus example. It may be
+ redistributed and modified under the GNU General Public License, version 3
+ or, at your option, any later version.
+ .
+ On Debian systems the complete license is in
+ /usr/share/common-licenses/GPL-3.

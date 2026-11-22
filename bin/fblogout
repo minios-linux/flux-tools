@@ -1,8 +1,11 @@
 #!/bin/bash
 
 export TEXTDOMAIN="flux-tools"
+mkdir -p -- "$HOME/.fluxbox" || exit $?
+exec 9>"$HOME/.fluxbox/fblogout-${DISPLAY//[^a-zA-Z0-9_.-]/_}.lock" || exit $?
+flock -n 9 || exit 0
 COMMAND=$(
-    xlunch --input /etc/xlunch/logout.dsv --noprompt --border auto --sideborder auto --columns 3 --rows 1 \
+    xlunch --multiple --nostdin --input /etc/xlunch/logout.dsv --noprompt --border auto --sideborder auto --columns 3 --rows 1 \
         --background /usr/share/wallpapers/flux_wallpaper.jpg --bgfill --font /usr/share/fonts/opentype/inter/Inter-Regular.otf/12 \
         --voidclickterminate --iconpadding 30 --textpadding 10 \
         --leastmargin 10 --hidemissing --iconsize 128 \
@@ -27,7 +30,7 @@ trap 'exit 143' TERM
 
 SND=/usr/share/sounds/shutdown.wav
 if [ -r "$SND" ]; then
-    xlunch --noprompt --input /dev/null --bc 111111ff >/dev/null 2>&1 &
+    xlunch --multiple --nostdin --noprompt --input /dev/null --bc 111111ff >/dev/null 2>&1 &
     BLANK_PID=$!
     timeout 3 aplay "$SND" >/dev/null 2>&1 || :
 fi

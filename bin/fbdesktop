@@ -2,6 +2,7 @@
 
 export TEXTDOMAIN="flux-tools"
 INITIALIZED_MARKER="$HOME/.fluxbox/fbdesktop.initialized"
+INITIALIZED=false
 TEMPFILE=
 trap 'test -z "$TEMPFILE" || rm -f -- "$TEMPFILE"' EXIT
 trap 'exit 129' HUP
@@ -22,12 +23,51 @@ refresh_desktop_cache() {
     fi
 }
 
+# Add only the availability field to recognized wrapper entries. Preserve all
+# existing text, custom commands/markers, symlinks and deleted launchers.
+update_executable_metadata() {
+    local file=$1 expected=$2 target=$3 before
+    [ -f "$file" ] && [ ! -L "$file" ] && [ -w "$file" ] || return 0
+    before=$(stat -c '%d:%i:%s:%y:%z' -- "$file") || return 1
+    TEMPFILE=$(mktemp "${file%/*}/.fbdesktop.XXXXXX") || return 1
+    if awk -v expected="$expected" -v target="$target" '
+        function flush() {
+            if (main && exec == expected && !marked) {
+                print "X-Xlunch-Executable=" target
+                changed=1
+            }
+        }
+        /^\[/ { flush(); main=($0 == "[Desktop Entry]"); exec=""; marked=0 }
+        main && /^Exec=/ { exec=substr($0,6) }
+        main && /^X-Xlunch-Executable=/ { marked=1 }
+        { print }
+        END { flush(); if (!changed) exit 3 }
+    ' "$file" >"$TEMPFILE"; then
+        chmod --reference="$file" "$TEMPFILE" || return 1
+        chown --reference="$file" "$TEMPFILE" || return 1
+    else
+        local status=$?
+        rm -f -- "$TEMPFILE"; TEMPFILE=
+        [ "$status" -eq 3 ] && return 0
+        return "$status"
+    fi
+    if [ ! -L "$file" ] && [ "$(stat -c '%d:%i:%s:%y:%z' -- "$file")" = "$before" ]; then
+        if ! cmp -s -- "$file" "$TEMPFILE"; then
+            mv -fT -- "$TEMPFILE" "$file" || return 1
+        fi
+    fi
+    rm -f -- "$TEMPFILE"
+    TEMPFILE=
+}
+
 create_desktop_file() {
-    local app_name command_name filename
+    local app_name command_name filename target= wrapped=false
     app_name="$(gettext "$1")" || return $?
     read -r command_name _ <<<"$2"
     if [ "$command_name" = fbliveapp ]; then
         read -r _ command_name _ <<<"$2"
+        wrapped=true
+        target=$(fbliveapp --executable "$command_name") || return $?
     elif ! command -v "$command_name" >/dev/null 2>&1; then
         return 0
     fi
@@ -40,8 +80,13 @@ create_desktop_file() {
         return 1
     fi
     if [ -e "$APPDIR/$filename" ] || [ -L "$APPDIR/$filename" ]; then
+        if [ "$wrapped" = true ]; then
+            update_executable_metadata "$APPDIR/$filename" "$2" "$target" || return $?
+        fi
         return 0
     fi
+    # A completed profile must not have deliberately removed entries recreated.
+    [ "$INITIALIZED" = false ] || return 0
     if [ "$APPDIR" != /usr/share/applications ] &&
        [ -e "/usr/share/applications/$filename" ]; then
         return 0
@@ -51,6 +96,9 @@ create_desktop_file() {
     TEMPFILE=$(mktemp "$APPDIR/.fbdesktop.XXXXXX") || return $?
     printf '[Desktop Entry]\nVersion=1.0\nName=%s\nExec=%s\nTerminal=false\nType=Application\nIcon=%s\nCategories=%s\nMimeType=%s\nStartupWMClass=%s\nStartupNotify=true\nNoDisplay=%s\n' \
         "$app_name" "$2" "$3" "$4" "$5" "$6" "$7" >"$TEMPFILE" || return $?
+    if [ "$wrapped" = true ]; then
+        printf 'X-Xlunch-Executable=%s\n' "$target" >>"$TEMPFILE" || return $?
+    fi
     chmod 644 "$TEMPFILE" || return $?
     # Publish complete files, without overwriting an entry created meanwhile.
     mv -nT -- "$TEMPFILE" "$APPDIR/$filename" || return $?
@@ -63,8 +111,7 @@ mkdir -p -- "$(dirname -- "$INITIALIZED_MARKER")" || exit $?
 exec 9>"$HOME/.fluxbox/fbdesktop.lock" || exit $?
 flock -w 5 9 || exit $?
 if [ -e "$INITIALIZED_MARKER" ]; then
-    refresh_desktop_cache
-    exit $?
+    INITIALIZED=true
 fi
 
 # Call function with different parameters

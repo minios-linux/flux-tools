@@ -10,7 +10,7 @@ trap 'rm -rf -- "$TEST_ROOT"' EXIT
 export REAL_DESKTOP_UPDATE
 export HOME="$TEST_ROOT/home with spaces"
 mkdir -p "$TEST_ROOT/bin" "$HOME"
-export PATH="$TEST_ROOT/bin:$PATH"
+export PATH="$TEST_ROOT/bin:$SOURCE_DIR/bin:$PATH"
 
 # Only identity and application availability are stubbed; cache generation is real.
 printf '#!/bin/sh\necho 1000\n' > "$TEST_ROOT/bin/id"
@@ -115,3 +115,37 @@ for file in "$TEST_ROOT/system-applications/"*.desktop "$TEST_ROOT/system-applic
     [ "$(stat -c %a "$file")" = 644 ] || fail "unreadable system entry: $file"
 done
 echo 'PASS: system desktop entries and MIME caches are readable with umask 077'
+
+# Upgrade initialized profiles in place without rebuilding their application list.
+printf '#!/bin/sh\necho 1000\n' >"$TEST_ROOT/bin/id"
+export HOME="$TEST_ROOT/migration-profile"
+APPDIR="$HOME/.local/share/applications"
+run_fbdesktop
+vlc="$APPDIR/vlc-flux.desktop"
+grep -qx 'X-Xlunch-Executable=/usr/bin/vlc' "$vlc" || fail 'new wrapper lacks real target'
+grep -qx 'X-Xlunch-Executable=/usr/bin/minios-store-launcher' "$APPDIR/minios-store-flux.desktop" || fail 'store action and target confused'
+sed -i '/^X-Xlunch-Executable=/d;s/^Name=.*/Name=My VLC/' "$vlc"
+cp "$vlc" "$TEST_ROOT/before-migration"
+chmod 600 "$vlc"
+run_fbdesktop
+sed '/^X-Xlunch-Executable=/d' "$vlc" >"$TEST_ROOT/without-marker"
+cmp "$TEST_ROOT/before-migration" "$TEST_ROOT/without-marker" || fail 'migration rewrote existing fields'
+[ "$(stat -c %a "$vlc")" = 600 ] || fail 'migration changed private permissions'
+grep -qx 'X-Xlunch-Executable=/usr/bin/vlc' "$vlc" || fail 'initialized launcher was not migrated'
+cp "$vlc" "$TEST_ROOT/once"
+run_fbdesktop
+cmp "$vlc" "$TEST_ROOT/once" || fail 'migration is not idempotent'
+echo 'PASS: initialized wrapper metadata migrates once, preserving names and mode'
+sed -i '/^X-Xlunch-Executable=/d;s|^Exec=.*|Exec=/custom/player --private|' "$vlc"
+cp "$vlc" "$TEST_ROOT/custom-vlc"
+run_fbdesktop
+cmp "$vlc" "$TEST_ROOT/custom-vlc" || fail 'custom command was given false metadata'
+rm "$vlc"
+ln -s "$TEST_ROOT/custom-vlc" "$vlc"
+run_fbdesktop
+[ -L "$vlc" ] || fail 'migration replaced a symlink'
+cmp "$TEST_ROOT/custom-vlc" "$vlc" || fail 'migration wrote through symlink'
+rm "$vlc"
+run_fbdesktop
+[ ! -e "$vlc" ] || fail 'migration restored deleted launcher'
+echo 'PASS: customized commands, symlinks and deleted wrappers remain untouched'

@@ -47,6 +47,7 @@ install: build
 	install -m755 $(EXECUTABLES) $(DESTDIR)/$(BINDIR)
 	install -d $(DESTDIR)/$(SHAREDIR)
 	cp -R $(SHARE)/* $(DESTDIR)/$(SHAREDIR)/
+	install -Dm644 etc/xlunch/minios-focus.ini $(DESTDIR)/etc/xlunch/minios-focus.ini
 
 	for MO_FILE in $(MO_FILES); do \
 		LOCALE=$$(basename $$MO_FILE .mo); \
@@ -61,3 +62,7 @@ install: build
 			install -m644 "$$MAN_FILE" "$(DESTDIR)/$(MANDIR)/"; \
 		done; \
 	fi
+# Optional real UI integration: run under xvfb-run as an ordinary user.
+.PHONY: test-focus
+test-focus:
+	python3 tests/test_focus_native.py

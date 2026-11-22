@@ -3,6 +3,7 @@
 # GTK fallback tests require a DISPLAY (use xvfb-run on a headless builder).
 set -eu
 SOURCE_DIR=$(cd -- "$(dirname -- "$0")/.." && pwd)
+export FBAPPSELECT_PROFILE="$SOURCE_DIR/etc/xlunch/minios-focus.ini"
 REAL_GIO=$(command -v gio)
 TEST_ROOT=$(mktemp -d)
 trap 'rm -rf -- "$TEST_ROOT"' EXIT

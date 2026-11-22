@@ -11,6 +11,11 @@ ABOUT=
 ONLY64=false
 GUEST=false
 RUN_AS_ROOT=false
+QUERY_EXECUTABLE=false
+if [ "${1:-}" = --executable ]; then
+   QUERY_EXECUTABLE=true
+   shift
+fi
 APP=${1:-}
 if [ -z "$APP" ]; then
    printf '%s\n' 'Usage: fbliveapp APPLICATION [ARGUMENT...]' >&2
@@ -51,19 +56,52 @@ if [ "$1" = "chromium" ]; then
    fi
 fi
 
-if [ "$1" = "firefox-esr" ]; then
+if [ "$1" = "firefox-esr" ] || [ "$1" = "firefox" ]; then
    NAME="$(gettext "Firefox Web Browser")"
    ABOUT="$(gettext "Firefox is a free and open source browser.")"
-   EXECUTABLE="/usr/bin/firefox-esr"
-   PREINSTALL="apt update"
-   if [ -n "$LNG" ]; then
-      # Language packs are optional. An unavailable locale must not prevent
-      # installing the browser, and the package lookup follows apt update.
-      INSTALL="{ l10n=; if apt-cache show --no-all-versions firefox-esr-l10n-$LNG >/dev/null 2>&1; then l10n=firefox-esr-l10n-$LNG; fi; apt install --yes firefox-esr minios-welcome \${l10n:+\"\$l10n\"}; }"
-   else
-      INSTALL="apt install --yes firefox-esr minios-welcome"
+   # Keep the old action/desktop ID, but use the installed browser variant.
+   # Only fixed system paths are eligible: never promote a PATH-provided binary.
+   # Match the distribution-dependent packages from 10-firefox/packages.list.
+   FIREFOX_UBUNTU=false
+   if grep -Eq '^ID="?ubuntu"?$|^UBUNTU_CODENAME=' /etc/os-release; then
+      FIREFOX_UBUNTU=true
    fi
-   POSTINSTALL="rm -f /usr/share/applications/firefox-esr.desktop"
+   FIREFOX_PACKAGE=firefox-esr
+   EXECUTABLE="/usr/bin/firefox-esr"
+   if [ ! -f "$EXECUTABLE" ]; then
+      if [ -f /usr/bin/firefox ] ||
+         { [ "$FIREFOX_UBUNTU" = true ] &&
+           grep -Eq '^(VERSION_CODENAME|UBUNTU_CODENAME)="?bionic"?$' /etc/os-release; }; then
+         FIREFOX_PACKAGE=firefox
+         EXECUTABLE="/usr/bin/firefox"
+      fi
+   fi
+   if [ "$FIREFOX_PACKAGE" = firefox ]; then
+      FIREFOX_L10N=firefox-locale-${LNG%%-*}
+   elif [ "$FIREFOX_UBUNTU" = true ]; then
+      FIREFOX_L10N=firefox-esr-locale-${LNG%%-*}
+   else
+      FIREFOX_L10N=firefox-esr-l10n-$LNG
+   fi
+   PREINSTALL="apt update"
+   # On post-Bionic Ubuntu, 10-firefox/install obtains ESR from Mozilla Team
+   # PPA. When that image module is absent, add the signed source only after
+   # the user confirms installation and only if APT has no ESR candidate.
+   if [ "$FIREFOX_UBUNTU" = true ] && [ "$FIREFOX_PACKAGE" = firefox-esr ]; then
+      PREINSTALL='apt update && { if ! apt-cache show --no-all-versions firefox-esr >/dev/null 2>&1; then
+         apt install --yes software-properties-common &&
+         add-apt-repository -y ppa:mozillateam/ppa &&
+         printf "Package: *\nPin: release o=LP-PPA-mozillateam\nPin-Priority: 1001\n" >/etc/apt/preferences.d/mozilla-firefox &&
+         apt update
+      fi; }'
+   fi
+   if [ -n "$LNG" ]; then
+      # Language packs are optional and queried only after refreshing APT.
+      INSTALL="{ l10n=; if apt-cache show --no-all-versions $FIREFOX_L10N >/dev/null 2>&1; then l10n=$FIREFOX_L10N; fi; apt install --yes $FIREFOX_PACKAGE minios-welcome \${l10n:+\"\$l10n\"}; }"
+   else
+      INSTALL="apt install --yes $FIREFOX_PACKAGE minios-welcome"
+   fi
+   POSTINSTALL="rm -f /usr/share/applications/$FIREFOX_PACKAGE.desktop"
    GUEST=false
 fi
 
@@ -158,6 +196,14 @@ if [ "$1" = "driveutility" ]; then
    INSTALL="apt install --yes driveutility"
    POSTINSTALL="rm -f /usr/share/applications/driveutility.desktop /usr/share/applications/driveutility-kde.desktop"
    GUEST=false
+fi
+
+# A read-only query lets desktop metadata use the same target as real launches.
+# It must never display UI, install packages, change identity or launch anything.
+if [ "$QUERY_EXECUTABLE" = true ]; then
+   [ "$#" -eq 1 ] && [ -n "$EXECUTABLE" ] || exit 2
+   printf '%s\n' "$EXECUTABLE"
+   exit 0
 fi
 
 shift

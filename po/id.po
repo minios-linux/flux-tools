@@ -5,10 +5,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: flux-tools 2.0.2\n"
+"Project-Id-Version: flux-tools 2.2.1\n"
 "Report-Msgid-Bugs-To: support@minios.dev\n"
-"POT-Creation-Date: 2026-10-18 00:15+0300\n"
-"PO-Revision-Date: 2026-10-17 21:16+0000\n"
+"POT-Creation-Date: 2026-11-22 15:27+0300\n"
+"PO-Revision-Date: 2026-11-21 20:19+0000\n"
 "Last-Translator: crims0n <crims0n@minios.dev>\n"
 "Language-Team: Indonesian\n"
 "Language: id\n"
@@ -20,194 +20,298 @@ msgstr ""
 #. TRANSLATORS: Terminal message when command finishes
 #: bin/fbappselect:8
 msgid "Command finished. Press any key to close window..."
-msgstr "Perintah selesai. Tekan tombol apa saja untuk menutup jendela..."
+msgstr "Perintah selesai. Tekan sembarang tombol untuk menutup jendela..."
 
-#: bin/fbappselect:71 bin/fblogout:72
+#: bin/fbappselect:23
+msgid "Cannot read application menu profile"
+msgstr "Tidak dapat membaca profil menu aplikasi"
+
+#: bin/fbappselect:30
+msgid "Applications"
+msgstr "Aplikasi"
+
+#: bin/fbappselect:31 bin/fbappselect:35
+msgid "All applications"
+msgstr "Semua aplikasi"
+
+#: bin/fbappselect:32
+msgid "Other"
+msgstr "Lainnya"
+
+#: bin/fbappselect:33
+msgid "Favorites"
+msgstr "Favorit"
+
+#: bin/fbappselect:34
+msgid "Search applications or type > command"
+msgstr "Cari aplikasi atau ketik > perintah"
+
+#: bin/fbappselect:36
+msgid "Search results"
+msgstr "Hasil pencarian"
+
+#: bin/fbappselect:37
+msgid "No applications found"
+msgstr "Tidak ada aplikasi yang ditemukan"
+
+#: bin/fbappselect:38
+msgid "Apps: {count}"
+msgstr "Aplikasi: {count}"
+
+#: bin/fbappselect:39
+msgid "Select"
+msgstr "Pilih"
+
+#: bin/fbappselect:40
+msgid "Open"
+msgstr "Buka"
+
+#: bin/fbappselect:41
+msgid "Close"
+msgstr "Tutup"
+
+#: bin/fbappselect:42
+msgid "Session"
+msgstr "Sesi"
+
+#: bin/fbappselect:43 bin/fbmenu:172
+msgid "Exit / Logout"
+msgstr "Keluar / Logout"
+
+#: bin/fbappselect:44
+msgid "Internet"
+msgstr "Internet"
+
+#: bin/fbappselect:45
+msgid "Office"
+msgstr "Perkantoran"
+
+#: bin/fbappselect:46
+msgid "Graphics"
+msgstr "Grafis"
+
+#: bin/fbappselect:47
+msgid "Multimedia"
+msgstr "Multimedia"
+
+#: bin/fbappselect:48
+msgid "Development"
+msgstr "Pengembangan"
+
+#: bin/fbappselect:49
+msgid "Accessories"
+msgstr "Aksesori"
+
+#: bin/fbappselect:50
+msgid "System"
+msgstr "Sistem"
+
+#: bin/fbappselect:51
+msgid "Education"
+msgstr "Pendidikan"
+
+#: bin/fbappselect:52
+msgid "Games"
+msgstr "Permainan"
+
+#: bin/fbappselect:53
+msgid "Science"
+msgstr "Sains"
+
+#: bin/fbappselect:54
+msgid "No favorite applications available"
+msgstr "Tidak ada aplikasi favorit yang tersedia"
+
+#: bin/fbappselect:55
+msgid "{count} items"
+msgstr "{count} item"
+
+#: bin/fbappselect:108 bin/fblogout:75
 msgid "Error"
 msgstr "Kesalahan"
 
-#: bin/fbappselect:72
+#: bin/fbappselect:109
 msgid "Could not start the selected application."
 msgstr "Tidak dapat menjalankan aplikasi yang dipilih."
 
-#: bin/fbappselect:73 bin/fbliveapp:187 bin/fblogout:73
+#: bin/fbappselect:110 bin/fbliveapp:233 bin/fblogout:76
 msgid "OK"
 msgstr "OK"
 
-#: bin/fbdesktop:30
+#: bin/fbdesktop:68
 msgid "command_name"
 msgstr "command_name"
 
-#: bin/fbdesktop:39
+#: bin/fbdesktop:79
 msgid "Cannot create desktop entry"
 msgstr "Tidak dapat membuat entri desktop"
 
 #. TRANSLATORS: Desktop entry names
-#: bin/fbdesktop:74
+#: bin/fbdesktop:121
 msgid "Web Browser"
 msgstr "Peramban Web"
 
-#: bin/fbdesktop:75
+#: bin/fbdesktop:122
 msgid "Image Viewer"
 msgstr "Penampil Gambar"
 
-#: bin/fbdesktop:76
+#: bin/fbdesktop:123
 msgid "Video Player"
 msgstr "Pemutar Video"
 
-#: bin/fbdesktop:77
+#: bin/fbdesktop:124
 msgid "Terminal"
 msgstr "Terminal"
 
-#: bin/fbdesktop:78 bin/fbliveapp:71
+#: bin/fbdesktop:125 bin/fbliveapp:109
 msgid "MiniOS Installer"
 msgstr "Penginstal MiniOS"
 
-#: bin/fbdesktop:79 bin/fbliveapp:82
+#: bin/fbdesktop:126 bin/fbliveapp:120
 msgid "MiniOS Configurator"
 msgstr "Konfigurator MiniOS"
 
-#: bin/fbdesktop:80
+#: bin/fbdesktop:127
 msgid "Archiver"
 msgstr "Pengarsip"
 
-#: bin/fbdesktop:81
+#: bin/fbdesktop:128
 msgid "File Manager"
 msgstr "Manajer Berkas"
 
-#: bin/fbdesktop:82
+#: bin/fbdesktop:129
 msgid "Text Editor"
 msgstr "Editor Teks"
 
-#: bin/fbdesktop:83
+#: bin/fbdesktop:130
 msgid "Task Manager"
 msgstr "Manajer Tugas"
 
-#: bin/fbdesktop:84
+#: bin/fbdesktop:131
 msgid "Net Manager"
 msgstr "Manajer Jaringan"
 
-#: bin/fbdesktop:85
+#: bin/fbdesktop:132
 msgid "Calculator"
 msgstr "Kalkulator"
 
-#: bin/fbdesktop:86 bin/fbliveapp:93
+#: bin/fbdesktop:133 bin/fbliveapp:131
 msgid "MiniOS Session Manager"
 msgstr "Manajer Sesi MiniOS"
 
-#: bin/fbdesktop:87 bin/fbliveapp:103
+#: bin/fbdesktop:134 bin/fbliveapp:141
 msgid "MiniOS Kernel Manager"
 msgstr "Manajer Kernel MiniOS"
 
-#: bin/fbdesktop:88 bin/fbliveapp:113
+#: bin/fbdesktop:135 bin/fbliveapp:151
 msgid "MiniOS Module Manager"
 msgstr "Manajer Modul MiniOS"
 
-#: bin/fbdesktop:89 bin/fbliveapp:123
+#: bin/fbdesktop:136 bin/fbliveapp:161
 msgid "MiniOS Image Builder"
 msgstr "Pembuat Citra MiniOS"
 
-#: bin/fbdesktop:90 bin/fbliveapp:133
+#: bin/fbdesktop:137 bin/fbliveapp:171
 msgid "MiniOS Store"
 msgstr "Toko Aplikasi MiniOS"
 
-#: bin/fbdesktop:91 bin/fbliveapp:143
+#: bin/fbdesktop:138 bin/fbliveapp:181
 msgid "MiniOS Help"
 msgstr "Bantuan MiniOS"
 
-#: bin/fbdesktop:92 bin/fbliveapp:154
+#: bin/fbdesktop:139 bin/fbliveapp:192
 msgid "Drive Utility"
 msgstr "Utilitas Disk"
 
-#: bin/fbliveapp:33
+#: bin/fbliveapp:38
 msgid "VLC Video Player"
-msgstr "Pemutar VLC"
+msgstr "Pemutar Video VLC"
 
-#: bin/fbliveapp:34
+#: bin/fbliveapp:39
 msgid "VLC is a free and open source multimedia player that plays most media files and streaming protocols."
-msgstr "VLC adalah pemutar multimedia sumber terbuka dan gratis yang memutar sebagian besar file media dan protokol streaming."
+msgstr "VLC adalah pemutar multimedia gratis dan open source yang dapat memutar sebagian besar berkas media serta protokol streaming."
 
-#: bin/fbliveapp:43
+#: bin/fbliveapp:48
 msgid "Chromium Web Browser"
-msgstr "Peramban Chromium"
+msgstr "Peramban Web Chromium"
 
-#: bin/fbliveapp:44
+#: bin/fbliveapp:49
 msgid "Chromium is a free and open source version of the famous Chrome browser, developed by Google."
-msgstr "Chromium adalah versi sumber terbuka dari peramban Chrome yang dikembangkan oleh Google."
+msgstr "Chromium adalah versi gratis dan open source dari peramban Chrome yang terkenal, dikembangkan oleh Google."
 
-#: bin/fbliveapp:55
+#: bin/fbliveapp:60
 msgid "Firefox Web Browser"
-msgstr "Peramban Firefox"
+msgstr "Peramban Web Firefox"
 
-#: bin/fbliveapp:56
+#: bin/fbliveapp:61
 msgid "Firefox is a free and open source browser."
-msgstr "Firefox adalah peramban sumber terbuka dan gratis."
+msgstr "Firefox adalah peramban gratis dan open source."
 
-#: bin/fbliveapp:72
+#: bin/fbliveapp:110
 msgid "MiniOS Installer is a tool for installing MiniOS on storage media."
-msgstr "Penginstal MiniOS adalah alat untuk menginstal MiniOS ke media penyimpanan."
+msgstr "Penginstal MiniOS adalah alat untuk memasang MiniOS ke media penyimpanan."
 
-#: bin/fbliveapp:83
+#: bin/fbliveapp:121
 msgid "MiniOS Configurator is a tool for configuring MiniOS."
 msgstr "Konfigurator MiniOS adalah alat untuk mengonfigurasi MiniOS."
 
-#: bin/fbliveapp:94
+#: bin/fbliveapp:132
 msgid "MiniOS Session Manager is a tool for managing persistent sessions."
 msgstr "Manajer Sesi MiniOS adalah alat untuk mengelola sesi persisten."
 
-#: bin/fbliveapp:104
+#: bin/fbliveapp:142
 msgid "MiniOS Kernel Manager is a tool for managing Linux kernels."
 msgstr "Manajer Kernel MiniOS adalah alat untuk mengelola kernel Linux."
 
-#: bin/fbliveapp:114
+#: bin/fbliveapp:152
 msgid "MiniOS Module Manager is a tool for inspecting, creating and managing MiniOS modules."
 msgstr "Manajer Modul MiniOS adalah alat untuk memeriksa, membuat, dan mengelola modul MiniOS."
 
-#: bin/fbliveapp:124
+#: bin/fbliveapp:162
 msgid "MiniOS Image Builder is a tool for building verified MiniOS images with system, boot, layer and session customization."
 msgstr "Pembuat Citra MiniOS adalah alat untuk membangun citra MiniOS yang terverifikasi dengan kustomisasi sistem, boot, layer, dan sesi."
 
-#: bin/fbliveapp:134
+#: bin/fbliveapp:172
 msgid "MiniOS Store is a tool for installing applications and building MiniOS modules."
-msgstr "Toko Aplikasi MiniOS adalah alat untuk menginstal aplikasi dan membangun modul MiniOS."
+msgstr "Toko Aplikasi MiniOS adalah alat untuk memasang aplikasi dan membangun modul MiniOS."
 
-#: bin/fbliveapp:144
+#: bin/fbliveapp:182
 msgid "MiniOS Help is a viewer for the local MiniOS documentation."
 msgstr "Bantuan MiniOS adalah penampil dokumentasi MiniOS lokal."
 
-#: bin/fbliveapp:155
+#: bin/fbliveapp:193
 msgid "Drive Utility is a tool for writing disk images, formatting and wiping drives."
 msgstr "Utilitas Disk adalah alat untuk menulis citra disk, memformat, dan menghapus drive."
 
-#: bin/fbliveapp:176
+#: bin/fbliveapp:222
 msgid "Unsupported application"
 msgstr "Aplikasi tidak didukung"
 
-#: bin/fbliveapp:180
+#: bin/fbliveapp:226
 msgid "Application is not executable"
-msgstr "Aplikasi tidak dapat dieksekusi"
+msgstr "Aplikasi tidak dapat dijalankan"
 
-#: bin/fbliveapp:187
+#: bin/fbliveapp:233
 msgid "only works in 64bit version of MiniOS"
-msgstr "hanya berfungsi pada versi 64-bit dari MiniOS"
+msgstr "hanya dapat digunakan pada versi 64bit dari MiniOS"
 
-#: bin/fbliveapp:191
+#: bin/fbliveapp:237
 msgid " is not yet installed. Do you like to download and install it now?"
-msgstr " belum terpasang. Ingin mengunduh dan memasangnya sekarang?"
+msgstr " belum terpasang. Apakah Anda ingin mengunduh dan memasangnya sekarang?"
 
-#: bin/fbliveapp:191
+#: bin/fbliveapp:237
 msgid "Yes"
 msgstr "Ya"
 
-#: bin/fbliveapp:191
+#: bin/fbliveapp:237
 msgid "No"
 msgstr "Tidak"
 
-#: bin/fbliveapp:232
+#: bin/fbliveapp:278
 msgid "Could not create the initial VLC configuration."
 msgstr "Tidak dapat membuat konfigurasi awal VLC."
 
-#: bin/fblogout:70 bin/fblogout:73
+#: bin/fblogout:73 bin/fblogout:76
 msgid "The session action failed."
 msgstr "Aksi sesi gagal."
 
@@ -221,19 +325,15 @@ msgstr "Jalankan"
 
 #: bin/fbmenu:165
 msgid "Workspaces                ..."
-msgstr "Ruang Kerja                ..."
+msgstr "Ruang kerja                ..."
 
 #: bin/fbmenu:166
 msgid "Screen resolution         ..."
-msgstr "Resolusi layar             ..."
+msgstr "Resolusi layar            ..."
 
 #: bin/fbmenu:169
 msgid "Keyboard layout           ..."
-msgstr "Tata letak keyboard        ..."
-
-#: bin/fbmenu:172
-msgid "Exit / Logout"
-msgstr "Keluar / Logout"
+msgstr "Tata letak keyboard       ..."
 
 #: bin/fbprintscreen:32
 msgid "Screenshot saved"
@@ -241,4 +341,4 @@ msgstr "Tangkapan layar disimpan"
 
 #: bin/fbscreensize:12
 msgid "No connected display found."
-msgstr "Tidak ditemukan tampilan yang terhubung."
+msgstr "Tidak ditemukan layar yang terhubung."

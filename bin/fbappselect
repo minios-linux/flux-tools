@@ -16,30 +16,54 @@ mkdir -p -- "$HOME/.fluxbox" || exit $?
 exec 9>"$HOME/.fluxbox/fbappselect-${DISPLAY//[^a-zA-Z0-9_.-]/_}.lock" || exit $?
 flock -n 9 || exit 0
 
-TEMPCONF=$(mktemp "${TMPDIR:-/tmp}/fbappselect.XXXXXX") || exit 1
-trap 'rm -f -- "$TEMPCONF"' EXIT
-trap 'exit 129' HUP
-trap 'exit 130' INT
-trap 'exit 143' TERM
-if ! xlunch_genquick 64 --desktop >"$TEMPCONF"; then
+# Catalog discovery, filtering, localization, icon lookup and caching belong to xlunch.
+# Our per-user/display lock replaces xlunch's global /tmp/xlunch.lock.
+PROFILE=${FBAPPSELECT_PROFILE:-/etc/xlunch/minios-focus.ini}
+if [ ! -r "$PROFILE" ]; then
+   printf '%s: %s\n' "$(gettext "Cannot read application menu profile")" "$PROFILE" >&2
    exit 1
 fi
-
-COMMAND=$(
-  xlunch --border 7% --sideborder 10% --borderratio 100 --sideborderratio 50 \
-         --backgroundcolor 00000066 \
-         --background /usr/share/wallpapers/flux_wallpaper.jpg --bgfill --font /usr/share/fonts/opentype/inter/Inter-Regular.otf/10 \
-         --button "/usr/share/icons/locolor/48x48/actions/xlunch-logout.png;/usr/share/icons/locolor/48x48/actions/xlunch-logout-hi.png;52;-2;fblogout" \
-         --button "/usr/share/icons/hicolor/48x48/apps/org.xfce.panel.applicationsmenu.png;/usr/share/icons/hicolor/48x48/apps/org.xfce.panel.applicationsmenu-hi.png;2;-2;" \
-         --button "/usr/share/icons/locolor/104x52/ui/slax-menu-bg.png;;0;-0;" \
-         --voidclickterminate --iconpadding 40 --textpadding 10 \
-         --leastmargin 6 --hidemissing --iconsize 64 \
-         --highlight /usr/share/icons/hicolor/128x128/apps/xlunch_highlight.png \
-         --outputonly --input "$TEMPCONF"
-) || exit $?
-
+export XDG_CURRENT_DESKTOP=${XDG_CURRENT_DESKTOP:-Fluxbox}
+OPTIONS=(--multiple --nostdin --ui-config "$PROFILE")
+# Pass translations as separate arguments, never as generated shell/INI syntax.
+OPTIONS+=(
+   --set "header.caption=$(gettext "Applications")"
+   --set "navigation.all.label=$(gettext "All applications")"
+   --set "navigation.other.label=$(gettext "Other")"
+   --set "navigation.favorites.label=$(gettext "Favorites")"
+   --set "search.placeholder=$(gettext "Search applications or type > command")"
+   --set "heading.all_text=$(gettext "All applications")"
+   --set "heading.search_text=$(gettext "Search results")"
+   --set "heading.empty_text=$(gettext "No applications found")"
+   --set "heading.count_text=$(gettext "Apps: {count}")"
+   --set "footer.select_text=$(gettext "Select")"
+   --set "footer.open_text=$(gettext "Open")"
+   --set "footer.close_text=$(gettext "Close")"
+   --set "session.label=$(gettext "Session")"
+   --set "action.logout.label=$(gettext "Exit / Logout")"
+   --set "group.internet.label=$(gettext "Internet")"
+   --set "group.office.label=$(gettext "Office")"
+   --set "group.graphics.label=$(gettext "Graphics")"
+   --set "group.media.label=$(gettext "Multimedia")"
+   --set "group.development.label=$(gettext "Development")"
+   --set "group.utility.label=$(gettext "Accessories")"
+   --set "group.system.label=$(gettext "System")"
+   --set "group.education.label=$(gettext "Education")"
+   --set "group.games.label=$(gettext "Games")"
+   --set "group.science.label=$(gettext "Science")"
+   --set "favorites.empty_text=$(gettext "No favorite applications available")"
+   --set "session.count_text=$(gettext "{count} items")"
+)
+# User profiles override system defaults and translated labels without being rewritten.
+USER_PROFILE=${XDG_CONFIG_HOME:-$HOME/.config}/xlunch/focus.ini
+if [ -f "$USER_PROFILE" ]; then
+   OPTIONS+=(--ui-config "$USER_PROFILE")
+fi
+# Keep the original lower-left menu toggle above the full-screen launcher.
+# Focus supports these image buttons natively; an empty command closes the menu.
+OPTIONS+=(--button "/usr/share/icons/hicolor/48x48/apps/org.xfce.panel.applicationsmenu.png;/usr/share/icons/hicolor/48x48/apps/org.xfce.panel.applicationsmenu-hi.png;2;-2;")
+COMMAND=$(xlunch "${OPTIONS[@]}" --focuslostterminate --voidclickterminate --outputonly) || exit $?
 exec 9>&-
-rm -f -- "$TEMPCONF"
 
 if [ "$COMMAND" = "" ]; then
    exit
@@ -54,13 +78,26 @@ fbstartupnotify
 
 # Desktop Exec values are not shell commands. GIO handles quoting, field
 # codes, TryExec, Path and Terminal using the desktop entry specification.
-if [[ "$COMMAND" == *.desktop ]]; then
+if [[ "$COMMAND" == /*.desktop ]]; then
    # Older GLib (for example 2.56) has no `gio launch`; GTK can launch
-   # the desktop ID from the same XDG directories used by xlunch_genquick.
+   # the desktop ID from the same XDG directories used by the native desktop catalog.
    if LC_ALL=C gio help 2>&1 | grep -q '^  launch[[:space:]]'; then
       LAUNCH=(gio launch "$COMMAND")
    else
-      LAUNCH=(gtk-launch "${COMMAND##*/}")
+      # Recursive desktop discovery uses IDs with directory separators replaced by '-'.
+      DESKTOP_ID=${COMMAND##*/}
+      DATA_ROOTS=("${XDG_DATA_HOME:-$HOME/.local/share}")
+      IFS=: read -r -a SYSTEM_ROOTS <<< "${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+      DATA_ROOTS+=("${SYSTEM_ROOTS[@]}")
+      for data_root in "${DATA_ROOTS[@]}"; do
+         [[ "$data_root" == /* ]] || continue
+         if [[ "$COMMAND" == "${data_root%/}/applications/"* ]]; then
+            DESKTOP_ID=${COMMAND#"${data_root%/}/applications/"}
+            DESKTOP_ID=${DESKTOP_ID//\//-}
+            break
+         fi
+      done
+      LAUNCH=(gtk-launch "$DESKTOP_ID")
    fi
    if [ -f "$COMMAND" ] && "${LAUNCH[@]}"; then
       exit 0

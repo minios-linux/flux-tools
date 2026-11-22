@@ -1,14 +1,14 @@
-.TH FBAPPSELECT 1 "2026-09-10" "flux-tools 2.0.2" "User Commands"
+.TH FBAPPSELECT 1 "2026-09-10" "flux-tools 2.2.1" "User Commands"
 .SH NAME
 fbappselect \- application launcher for FluxBox desktop
 .SH SYNOPSIS
 .B fbappselect
 .SH DESCRIPTION
 .B fbappselect
-displays a graphical application launcher using xlunch. It generates a grid-based menu showing available desktop applications with icons for easy selection.
+displays a graphical application launcher using xlunch. It uses the upstream Focus interface and native desktop catalog, including categories, localized application names and per-user caching.
 .PP
-The xlunch_genquick generator handles desktop entry visibility, including
-NoDisplay and Hidden. This launcher does not maintain a separate application
+The native xlunch catalog handles desktop entry visibility, including
+NoDisplay, Hidden, TryExec and desktop-environment restrictions. This launcher does not maintain a separate application
 filter. Default Flux shortcuts are created by fbdesktop; fbliveapp removes their
 package launcher duplicates after successful installation.
 .SH SEE ALSO
@@ -19,3 +19,12 @@ Tomas-M <https://github.com/Tomas-M>
 crims0n <crims0n@minios.dev>
 .SH NOTES
 Desktop entries are launched by gio launch, or gtk-launch on older GLib versions. Quoting, field codes, TryExec, Path and Terminal are handled by the desktop launcher. Free-form input runs in a terminal. Concurrent invocations on one display do not create duplicate menus or terminate other xlunch windows.
+
+.SH CONFIGURATION
+The base profile is /etc/xlunch/minios-focus.ini, or FBAPPSELECT_PROFILE when set.
+A user overlay at $XDG_CONFIG_HOME/xlunch/focus.ini (normally
+~/.config/xlunch/focus.ini) is read after system defaults and translated labels.
+Use grid.label_lines for title wrapping. Prefix shell commands with > in the
+search field; ordinary text searches applications. Session opens fblogout.
+No application DSV is generated. xlunch's global temporary lock is bypassed;
+the wrapper retains its own lock per user and display.

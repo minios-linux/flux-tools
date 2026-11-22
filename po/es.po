@@ -5,10 +5,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: flux-tools 2.0.2\n"
+"Project-Id-Version: flux-tools 2.2.1\n"
 "Report-Msgid-Bugs-To: support@minios.dev\n"
-"POT-Creation-Date: 2026-10-18 00:15+0300\n"
-"PO-Revision-Date: 2026-10-17 21:16+0000\n"
+"POT-Creation-Date: 2026-11-22 15:27+0300\n"
+"PO-Revision-Date: 2026-11-21 20:19+0000\n"
 "Last-Translator: crims0n <crims0n@minios.dev>, 2024.\n"
 "Language-Team: Spanish\n"
 "Language: es\n"
@@ -20,196 +20,300 @@ msgstr ""
 #. TRANSLATORS: Terminal message when command finishes
 #: bin/fbappselect:8
 msgid "Command finished. Press any key to close window..."
-msgstr "Comando finalizado. Pulse cualquier tecla para cerrar la ventana..."
+msgstr "Comando finalizado. Presione cualquier tecla para cerrar la ventana..."
 
-#: bin/fbappselect:71 bin/fblogout:72
+#: bin/fbappselect:23
+msgid "Cannot read application menu profile"
+msgstr "No se puede leer el perfil del menú de aplicaciones"
+
+#: bin/fbappselect:30
+msgid "Applications"
+msgstr "Aplicaciones"
+
+#: bin/fbappselect:31 bin/fbappselect:35
+msgid "All applications"
+msgstr "Todas las aplicaciones"
+
+#: bin/fbappselect:32
+msgid "Other"
+msgstr "Otros"
+
+#: bin/fbappselect:33
+msgid "Favorites"
+msgstr "Favoritos"
+
+#: bin/fbappselect:34
+msgid "Search applications or type > command"
+msgstr "Buscar aplicaciones o escriba > comando"
+
+#: bin/fbappselect:36
+msgid "Search results"
+msgstr "Resultados de la búsqueda"
+
+#: bin/fbappselect:37
+msgid "No applications found"
+msgstr "No se encontraron aplicaciones"
+
+#: bin/fbappselect:38
+msgid "Apps: {count}"
+msgstr "Apps: {count}"
+
+#: bin/fbappselect:39
+msgid "Select"
+msgstr "Seleccionar"
+
+#: bin/fbappselect:40
+msgid "Open"
+msgstr "Abrir"
+
+#: bin/fbappselect:41
+msgid "Close"
+msgstr "Cerrar"
+
+#: bin/fbappselect:42
+msgid "Session"
+msgstr "Sesión"
+
+#: bin/fbappselect:43 bin/fbmenu:172
+msgid "Exit / Logout"
+msgstr "Salir / Cerrar sesión"
+
+#: bin/fbappselect:44
+msgid "Internet"
+msgstr "Internet"
+
+#: bin/fbappselect:45
+msgid "Office"
+msgstr "Ofimática"
+
+#: bin/fbappselect:46
+msgid "Graphics"
+msgstr "Gráficos"
+
+#: bin/fbappselect:47
+msgid "Multimedia"
+msgstr "Multimedia"
+
+#: bin/fbappselect:48
+msgid "Development"
+msgstr "Desarrollo"
+
+#: bin/fbappselect:49
+msgid "Accessories"
+msgstr "Accesorios"
+
+#: bin/fbappselect:50
+msgid "System"
+msgstr "Sistema"
+
+#: bin/fbappselect:51
+msgid "Education"
+msgstr "Educación"
+
+#: bin/fbappselect:52
+msgid "Games"
+msgstr "Juegos"
+
+#: bin/fbappselect:53
+msgid "Science"
+msgstr "Ciencia"
+
+#: bin/fbappselect:54
+msgid "No favorite applications available"
+msgstr "No hay aplicaciones favoritas disponibles"
+
+#: bin/fbappselect:55
+msgid "{count} items"
+msgstr "{count} elementos"
+
+#: bin/fbappselect:108 bin/fblogout:75
 msgid "Error"
 msgstr "Error"
 
-#: bin/fbappselect:72
+#: bin/fbappselect:109
 msgid "Could not start the selected application."
 msgstr "No se pudo iniciar la aplicación seleccionada."
 
-#: bin/fbappselect:73 bin/fbliveapp:187 bin/fblogout:73
+#: bin/fbappselect:110 bin/fbliveapp:233 bin/fblogout:76
 msgid "OK"
 msgstr "Aceptar"
 
-#: bin/fbdesktop:30
+#: bin/fbdesktop:68
 msgid "command_name"
 msgstr "command_name"
 
-#: bin/fbdesktop:39
+#: bin/fbdesktop:79
 msgid "Cannot create desktop entry"
 msgstr "No se puede crear la entrada de escritorio"
 
 #. TRANSLATORS: Desktop entry names
-#: bin/fbdesktop:74
+#: bin/fbdesktop:121
 msgid "Web Browser"
 msgstr "Navegador web"
 
-#: bin/fbdesktop:75
+#: bin/fbdesktop:122
 msgid "Image Viewer"
 msgstr "Visor de imágenes"
 
-#: bin/fbdesktop:76
+#: bin/fbdesktop:123
 msgid "Video Player"
-msgstr "Reproductor de vídeo"
+msgstr "Reproductor de video"
 
-#: bin/fbdesktop:77
+#: bin/fbdesktop:124
 msgid "Terminal"
 msgstr "Terminal"
 
-#: bin/fbdesktop:78 bin/fbliveapp:71
+#: bin/fbdesktop:125 bin/fbliveapp:109
 msgid "MiniOS Installer"
 msgstr "Instalador de MiniOS"
 
-#: bin/fbdesktop:79 bin/fbliveapp:82
+#: bin/fbdesktop:126 bin/fbliveapp:120
 msgid "MiniOS Configurator"
 msgstr "Configurador de MiniOS"
 
-#: bin/fbdesktop:80
+#: bin/fbdesktop:127
 msgid "Archiver"
 msgstr "Archivador"
 
-#: bin/fbdesktop:81
+#: bin/fbdesktop:128
 msgid "File Manager"
 msgstr "Gestor de archivos"
 
-#: bin/fbdesktop:82
+#: bin/fbdesktop:129
 msgid "Text Editor"
 msgstr "Editor de texto"
 
-#: bin/fbdesktop:83
+#: bin/fbdesktop:130
 msgid "Task Manager"
-msgstr "Gestor de tareas"
+msgstr "Administrador de tareas"
 
-#: bin/fbdesktop:84
+#: bin/fbdesktop:131
 msgid "Net Manager"
 msgstr "Gestor de red"
 
-#: bin/fbdesktop:85
+#: bin/fbdesktop:132
 msgid "Calculator"
 msgstr "Calculadora"
 
-#: bin/fbdesktop:86 bin/fbliveapp:93
+#: bin/fbdesktop:133 bin/fbliveapp:131
 msgid "MiniOS Session Manager"
 msgstr "Gestor de sesiones de MiniOS"
 
-#: bin/fbdesktop:87 bin/fbliveapp:103
+#: bin/fbdesktop:134 bin/fbliveapp:141
 msgid "MiniOS Kernel Manager"
 msgstr "Gestor de kernels de MiniOS"
 
-#: bin/fbdesktop:88 bin/fbliveapp:113
+#: bin/fbdesktop:135 bin/fbliveapp:151
 msgid "MiniOS Module Manager"
 msgstr "Gestor de módulos de MiniOS"
 
-#: bin/fbdesktop:89 bin/fbliveapp:123
+#: bin/fbdesktop:136 bin/fbliveapp:161
 msgid "MiniOS Image Builder"
 msgstr "Constructor de imágenes MiniOS"
 
-#: bin/fbdesktop:90 bin/fbliveapp:133
+#: bin/fbdesktop:137 bin/fbliveapp:171
 msgid "MiniOS Store"
 msgstr "Tienda de aplicaciones de MiniOS"
 
-#: bin/fbdesktop:91 bin/fbliveapp:143
+#: bin/fbdesktop:138 bin/fbliveapp:181
 msgid "MiniOS Help"
 msgstr "Ayuda de MiniOS"
 
-#: bin/fbdesktop:92 bin/fbliveapp:154
+#: bin/fbdesktop:139 bin/fbliveapp:192
 msgid "Drive Utility"
 msgstr "Utilidad de disco"
 
-#: bin/fbliveapp:33
+#: bin/fbliveapp:38
 msgid "VLC Video Player"
-msgstr "Reproductor de vídeo"
+msgstr "Reproductor de video VLC"
 
-#: bin/fbliveapp:34
+#: bin/fbliveapp:39
 msgid "VLC is a free and open source multimedia player that plays most media files and streaming protocols."
-msgstr "VLC es un reproductor multimedia libre y de código abierto que reproduce la mayoría de los archivos multimedia y protocolos de transmisión."
+msgstr "VLC es un reproductor multimedia libre y de código abierto que reproduce la mayoría de archivos multimedia y protocolos de streaming."
 
-#: bin/fbliveapp:43
+#: bin/fbliveapp:48
 msgid "Chromium Web Browser"
-msgstr "Navegador Chromium"
+msgstr "Navegador web Chromium"
 
-#: bin/fbliveapp:44
+#: bin/fbliveapp:49
 msgid "Chromium is a free and open source version of the famous Chrome browser, developed by Google."
-msgstr "Chromium es una versión libre y de código abierto del conocido navegador Chrome, desarrollado por Google."
+msgstr "Chromium es una versión libre y de código abierto del famoso navegador Chrome, desarrollado por Google."
 
-#: bin/fbliveapp:55
+#: bin/fbliveapp:60
 msgid "Firefox Web Browser"
-msgstr "Navegador Firefox"
+msgstr "Navegador web Firefox"
 
-#: bin/fbliveapp:56
+#: bin/fbliveapp:61
 msgid "Firefox is a free and open source browser."
 msgstr "Firefox es un navegador libre y de código abierto."
 
-#: bin/fbliveapp:72
+#: bin/fbliveapp:110
 msgid "MiniOS Installer is a tool for installing MiniOS on storage media."
 msgstr "Instalador de MiniOS es una herramienta para instalar MiniOS en medios de almacenamiento."
 
-#: bin/fbliveapp:83
+#: bin/fbliveapp:121
 msgid "MiniOS Configurator is a tool for configuring MiniOS."
 msgstr "Configurador de MiniOS es una herramienta para configurar MiniOS."
 
-#: bin/fbliveapp:94
+#: bin/fbliveapp:132
 msgid "MiniOS Session Manager is a tool for managing persistent sessions."
 msgstr "Gestor de sesiones de MiniOS es una herramienta para gestionar sesiones persistentes."
 
-#: bin/fbliveapp:104
+#: bin/fbliveapp:142
 msgid "MiniOS Kernel Manager is a tool for managing Linux kernels."
 msgstr "Gestor de kernels de MiniOS es una herramienta para gestionar kernels de Linux."
 
-#: bin/fbliveapp:114
+#: bin/fbliveapp:152
 msgid "MiniOS Module Manager is a tool for inspecting, creating and managing MiniOS modules."
 msgstr "Gestor de módulos de MiniOS es una herramienta para inspeccionar, crear y gestionar módulos MiniOS."
 
-#: bin/fbliveapp:124
+#: bin/fbliveapp:162
 msgid "MiniOS Image Builder is a tool for building verified MiniOS images with system, boot, layer and session customization."
 msgstr "Constructor de imágenes MiniOS es una herramienta para crear imágenes MiniOS verificadas con personalización de sistema, arranque, capas y sesiones."
 
-#: bin/fbliveapp:134
+#: bin/fbliveapp:172
 msgid "MiniOS Store is a tool for installing applications and building MiniOS modules."
 msgstr "Tienda de aplicaciones de MiniOS es una herramienta para instalar aplicaciones y crear módulos MiniOS."
 
-#: bin/fbliveapp:144
+#: bin/fbliveapp:182
 msgid "MiniOS Help is a viewer for the local MiniOS documentation."
 msgstr "Ayuda de MiniOS es un visor para la documentación local de MiniOS."
 
-#: bin/fbliveapp:155
+#: bin/fbliveapp:193
 msgid "Drive Utility is a tool for writing disk images, formatting and wiping drives."
 msgstr "Utilidad de disco es una herramienta para grabar imágenes de disco, formatear y borrar unidades."
 
-#: bin/fbliveapp:176
+#: bin/fbliveapp:222
 msgid "Unsupported application"
 msgstr "Aplicación no compatible"
 
-#: bin/fbliveapp:180
+#: bin/fbliveapp:226
 msgid "Application is not executable"
 msgstr "La aplicación no es ejecutable"
 
-#: bin/fbliveapp:187
+#: bin/fbliveapp:233
 msgid "only works in 64bit version of MiniOS"
 msgstr "solo funciona en la versión de 64 bits de MiniOS"
 
-#: bin/fbliveapp:191
+#: bin/fbliveapp:237
 msgid " is not yet installed. Do you like to download and install it now?"
-msgstr " no está instalado todavía. ¿Desea descargarlo e instalarlo ahora?"
+msgstr " aún no está instalada. ¿Desea descargarla e instalarla ahora?"
 
-#: bin/fbliveapp:191
+#: bin/fbliveapp:237
 msgid "Yes"
 msgstr "Sí"
 
-#: bin/fbliveapp:191
+#: bin/fbliveapp:237
 msgid "No"
 msgstr "No"
 
-#: bin/fbliveapp:232
+#: bin/fbliveapp:278
 msgid "Could not create the initial VLC configuration."
 msgstr "No se pudo crear la configuración inicial de VLC."
 
-#: bin/fblogout:70 bin/fblogout:73
+#: bin/fblogout:73 bin/fblogout:76
 msgid "The session action failed."
-msgstr "La acción de la sesión ha fallado."
+msgstr "La acción de sesión ha fallado."
 
 #: bin/fbmenu:156
 msgid "Desktop menu"
@@ -221,19 +325,15 @@ msgstr "Ejecutar"
 
 #: bin/fbmenu:165
 msgid "Workspaces                ..."
-msgstr "Espacios de trabajo       ..."
+msgstr "Espacios de trabajo                ..."
 
 #: bin/fbmenu:166
 msgid "Screen resolution         ..."
-msgstr "Resolución de pantalla    ..."
+msgstr "Resolución de pantalla         ..."
 
 #: bin/fbmenu:169
 msgid "Keyboard layout           ..."
-msgstr "Diseño del teclado        ..."
-
-#: bin/fbmenu:172
-msgid "Exit / Logout"
-msgstr "Salir / Cerrar sesión"
+msgstr "Distribución del teclado           ..."
 
 #: bin/fbprintscreen:32
 msgid "Screenshot saved"

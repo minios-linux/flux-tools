@@ -1,3 +1,46 @@
+flux-tools (2.2.1) unstable; urgency=medium
+
+  * Match Firefox ESR language packages to Ubuntu and Debian conventions.
+  * When Ubuntu lacks an ESR APT candidate, configure Mozilla Team PPA after
+    installation confirmation; stop safely when repository setup fails.
+  * Test Focal, Jammy, Noble, Resolute and Ubuntu-derived systems.
+
+ -- crims0n <crims0n@minios.dev>  Sun, 22 Nov 2026 15:27:39 +0300
+
+flux-tools (2.2.0) unstable; urgency=medium
+
+  * Reuse installed Firefox variants and select Bionic/ESR packages and locales
+    consistently instead of offering to reinstall an existing browser.
+  * Expose a read-only executable query for installable desktop entries.
+  * Enable upstream installation badges and installed-first ordering in Focus.
+  * Add availability metadata to recognized existing launchers without
+    overwriting user commands, custom markers, symlinks or deleted entries.
+  * Cover browser selection, metadata queries and preserved user launchers.
+
+ -- crims0n <crims0n@minios.dev>  Sun, 22 Nov 2026 03:23:20 +0300
+
+flux-tools (2.1.1) unstable; urgency=medium
+
+  * Restore the lower-left menu toggle using upstream Focus image buttons.
+  * Keep the footer aligned with the application grid to avoid the toggle.
+  * Test toggle placement, hover artwork and closing without launching.
+  * Require the corrected xlunch revision when both packages are installed.
+
+ -- crims0n <crims0n@minios.dev>  Sun, 22 Nov 2026 01:35:18 +0300
+
+flux-tools (2.1.0) unstable; urgency=medium
+
+  * Use upstream xlunch Focus with its native per-user desktop catalog.
+  * Ship a MiniOS profile with categories and two-line application labels.
+  * Use the existing Inter font from the MiniOS GUI base.
+  * Retain GIO/GTK dispatch, install-on-demand helpers and privilege handling.
+  * Keep per-user/display menu locks and bypass xlunch's global temporary lock.
+  * Support recursive desktop IDs in the GTK launcher fallback.
+  * Translate menu labels and support user profile overrides.
+  * Use an explicit > prefix for terminal commands in the search field.
+
+ -- crims0n <crims0n@minios.dev>  Sat, 21 Nov 2026 23:15:16 +0300
+
 flux-tools (2.0.2) unstable; urgency=medium
 
   * Use consistent application descriptions in fbliveapp installation prompts.

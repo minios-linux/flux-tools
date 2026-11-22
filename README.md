@@ -5,9 +5,13 @@ and GTK toolchain without adding a service or application registry.
 
 ## Launching applications
 
-`fbdesktop` seeds the standard launchers once. `fbappselect` shows the list
-produced by `xlunch_genquick`, and `fbliveapp APPLICATION [ARGUMENT...]` offers
-to install a supported application when it is missing.
+`fbdesktop` seeds the standard launchers once. `fbappselect` uses upstream xlunch Focus and its native desktop catalog (xlunch >= 5.10.6-0minios2); `fbliveapp APPLICATION [ARGUMENT...]` offers to install a supported application when it is missing. No DSV generator runs when opening the application menu.
+
+The system profile is `/etc/xlunch/minios-focus.ini`. A user can add an overlay at `${XDG_CONFIG_HOME:-$HOME/.config}/xlunch/focus.ini`; it is read after system settings and translated labels, and is never rewritten. `FBAPPSELECT_PROFILE` selects an alternative base profile. Categories, localized application names, desktop visibility and per-user caches are handled by xlunch. Two-line labels use the upstream `grid.label_lines` setting. The profile uses the existing MiniOS Inter font; no additional font package is required. The separate logout dialog remains on its small, fixed DSV action list.
+
+The lower-left menu button is retained as an upstream image-button overlay. It closes the fullscreen menu without starting a program. The footer is aligned with the application grid to keep the button area clear.
+
+Prefix a terminal command with `>` in the Focus search field. Normal text searches applications; it is not interpreted as shell code. Session opens the existing `fblogout` helper, preserving authorization and current-session targeting.
 
 Desktop files are launched through `gio launch`; older GLib versions use
 `gtk-launch` with the desktop ID from the same XDG application directories.
@@ -17,7 +21,7 @@ Quoted arguments, field codes, `TryExec`, `Path` and terminal requests are left
 to the desktop launcher rather than interpreted as shell code. Free-form
 commands typed into xlunch run in a terminal and retain shell syntax.
 
-Only one application menu and one startup-cursor watcher run per user/display.
+Only one application menu, logout menu and startup-cursor watcher run per user/display. The menu wrappers use `--multiple` to bypass xlunch's shared `/tmp/xlunch.lock`, keeping their own user/display locks instead.
 The watcher restores the cursor after at most ten seconds if no window appears.
 A menu invocation no longer kills all xlunch processes.
 
@@ -91,8 +95,37 @@ provider; extraction errors preserve the previous template and return failure.
 
 ## Scope
 
-Desktop discovery, icon lookup and visibility filtering belong to xlunch.
+Desktop discovery, icon lookup and visibility filtering belong to the upstream native xlunch catalog.
 Flux Tools does not add a second application filter. The current policy for
 removing package launcher duplicates after a successful fbliveapp installation
 is retained; external package installations are not intercepted. No automatic
 migration or restoration of user-deleted launchers is performed.
+
+## Compatibility with 2.0
+
+Version 2.1 uses Focus with the native catalog instead of the legacy generator. Use `>` for commands and profile settings for appearance; application launching, installation and privilege boundaries are unchanged. Do not replace `fbdesktop`, `fbliveapp` or `fbstartupnotify` with Slax helpers as part of an xlunch update. The legacy `xlunch_genquick` remains in the xlunch package for external callers, but is not required by this menu.
+
+Run `xvfb-run -a -s "-screen 0 1280x800x24" make test-focus` as an ordinary user for real Focus/GIO/GTK integration. Set `XLUNCH_BINARY` to an uninstalled binary and optionally `XLUNCH_ASSETS` to its `extra/focus-icons` directory. An owned X server must be at least 1000x700. `XLUNCH_FONT_DIR` and `XLUNCH_MENU_ICONS` can select extracted Inter fonts and menu-button PNGs for an uninstalled build. The test needs Python 3, Xvfb, xauth and xdotool, creates private user directories, and stubs authorization and power actions. These are test tools, not added runtime dependencies.
+
+## Installation badges and Firefox variants
+
+Focus uses its upstream install badge and installed-first ordering. Generated
+install-on-demand entries declare `X-Xlunch-Executable` using the read-only
+`fbliveapp --executable APPLICATION` query; the marker names the application,
+not the always-present installation wrapper. The Store target is
+`/usr/bin/minios-store-launcher`.
+
+The legacy `firefox-esr-flux.desktop` ID and `fbliveapp firefox-esr` action stay
+valid. An installed ESR browser is preferred, then an installed Firefox. If
+neither is present, Ubuntu Bionic selects `firefox` with `firefox-locale-*`,
+other Ubuntu releases use `firefox-esr` with `firefox-esr-locale-*`, and
+Debian uses `firefox-esr` with `firefox-esr-l10n-*`. For Ubuntu ESR, the
+Mozilla Team PPA is configured after consent only if the ESR package is
+not available from existing APT sources, following the image recipe.
+Optional missing language packs do not prevent installation. Launches
+retain the calling user's identity.
+
+At login, fbdesktop adds missing availability metadata to recognized existing
+wrapper entries. It preserves custom commands and existing markers, file mode,
+symlinks, and deleted entries; it does not regenerate initialized profiles.
+Administrator-owned files that the caller cannot write are left unchanged.

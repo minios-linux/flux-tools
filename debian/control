@@ -11,7 +11,8 @@ Architecture: all
 Depends: bash (>= 4.4), gettext-base, desktop-file-utils,
  libglib2.0-bin (>= 2.67.2) | libgtk-3-bin,
  pkexec | policykit-1, ${misc:Depends}
-Recommends: gtkask, xlunch
+Breaks: xlunch (<< 5.10.6-0minios2)
+Recommends: gtkask, xlunch (>= 5.10.6-0minios2)
 Description: Flux Tools for Fluxbox in MiniOS Linux.
  Flux Tools is a set of utilities designed to be used
  with Fluxbox for ease of use.
