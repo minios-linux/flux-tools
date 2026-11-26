@@ -1,3 +1,10 @@
+flux-tools (2.2.2) unstable; urgency=medium
+
+  * Use the Flux wallpaper as the Focus menu background independently of the
+    user's desktop wallpaper.
+
+ -- crims0n <crims0n@minios.dev>  Thu, 26 Nov 2026 16:14:29 +0300
+
 flux-tools (2.2.1) unstable; urgency=medium
 
   * Match Firefox ESR language packages to Ubuntu and Debian conventions.

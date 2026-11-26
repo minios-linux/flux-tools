@@ -5,7 +5,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: flux-tools 2.2.1\n"
+"Project-Id-Version: flux-tools 2.2.2\n"
 "Report-Msgid-Bugs-To: support@minios.dev\n"
 "POT-Creation-Date: 2026-11-22 15:27+0300\n"
 "PO-Revision-Date: 2026-11-21 20:19+0000\n"
