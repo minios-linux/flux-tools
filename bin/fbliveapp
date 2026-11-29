@@ -50,7 +50,15 @@ if [ "$1" = "chromium" ]; then
    EXECUTABLE="/usr/bin/chromium"
    PREINSTALL="apt update"
    INSTALL="apt install --yes chromium chromium-sandbox"
-   POSTINSTALL="rm -f /usr/share/applications/chromium.desktop"
+   CHROMIUM_DESKTOP=chromium.desktop
+   if grep -Eq '^UBUNTU_CODENAME="?bionic"?$' /etc/os-release ||
+      { grep -Eq '^ID="?ubuntu"?$' /etc/os-release &&
+        grep -Eq '^VERSION_CODENAME="?bionic"?$' /etc/os-release; }; then
+      EXECUTABLE="/usr/bin/chromium-browser"
+      INSTALL="apt install --yes chromium-browser"
+      CHROMIUM_DESKTOP=chromium-browser.desktop
+   fi
+   POSTINSTALL="if [ -f /usr/share/applications/chromium-flux.desktop ]; then rm -f /usr/share/applications/$CHROMIUM_DESKTOP; fi"
    if [ "$EUID" -eq 0 ]; then
       GUEST=true
    fi
@@ -290,7 +298,9 @@ if [ -f "$EXECUTABLE" ]; then
    fi
 
    if [ "$RUN_AS_ROOT" = "true" ] && [ "$EUID" -ne 0 ]; then
-      exec pkexec "$EXECUTABLE" "$@"
+      # gio launch has already exited; pkexec needs a live parent.
+      pkexec "$EXECUTABLE" "$@"
+      exit $?
    fi
 
    exec "$EXECUTABLE" "$@"

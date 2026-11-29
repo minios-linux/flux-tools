@@ -1,3 +1,10 @@
+flux-tools (2.2.3) unstable; urgency=medium
+
+  * Fix Installer and Configurator launch from the menu.
+  * Use the native Chromium package and launcher on Bionic.
+
+ -- crims0n <crims0n@minios.dev>  Sun, 29 Nov 2026 17:28:58 +0300
+
 flux-tools (2.2.2) unstable; urgency=medium
 
   * Use the Flux wallpaper as the Focus menu background independently of the

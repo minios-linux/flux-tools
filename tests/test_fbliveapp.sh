@@ -89,6 +89,7 @@ prepare() {
     for file in $TEST_DESKTOPS; do : >"$TEST_ROOT/apps/$file"; done
 }
 mkdir -p "$HOME/.local/share/applications"
+touch "$TEST_ROOT/apps/chromium-flux.desktop"
 printf 'my customized launcher\n' >"$HOME/.local/share/applications/minios-help-flux.desktop"
 printf '[Desktop Entry]\nType=Application\nName=Store URI\nExec=true\nNoDisplay=true\nMimeType=x-scheme-handler/minios-store;\n' >"$TEST_ROOT/apps/minios-store-uri-handler.desktop"
 sha256sum "$HOME/.local/share/applications/minios-help-flux.desktop" \
@@ -109,6 +110,12 @@ for TEST_EUID in 0 1000; do
         if [ "$TEST_EUID" -ne 0 ]; then
             grep -qx pkexec "$TEST_LOG" || fail 'installation did not request elevation'
             ! grep -qx guest "$TEST_LOG" || fail 'non-root launch switched to guest'
+        else
+            ! grep -qx pkexec "$TEST_LOG" || fail "root session requested elevation: $APP"
+            case "$APP" in
+                vlc|chromium) grep -qx guest "$TEST_LOG" || fail "$APP did not switch to guest" ;;
+                *) ! grep -qx guest "$TEST_LOG" || fail "$APP unexpectedly switched to guest" ;;
+            esac
         fi
     done <<'APPS'
 vlc|vlc.desktop|vlc
@@ -245,6 +252,13 @@ echo 'PASS: availability queries use real targets without UI or privilege change
 
 # Bionic has firefox, not firefox-esr. Keep the legacy action and user arguments.
 printf 'ID=ubuntu\nVERSION_CODENAME=bionic\n' >"$TEST_ROOT/os-release"
+prepare chromium chromium-browser.desktop chromium-browser
+rm "$TEST_ROOT/apps/chromium-flux.desktop"
+[ "$(bash "$TEST_ROOT/fbliveapp" --executable chromium)" = "$TEST_EXECUTABLE" ] || fail 'wrong Bionic Chromium target'
+run_app
+grep -qx 'apt install --yes chromium-browser' "$TEST_LOG" || fail 'wrong Bionic Chromium package'
+[ -f "$TEST_ROOT/apps/chromium-browser.desktop" ] || fail 'only Chromium launcher removed'
+[ "$(tail -n1 "$TEST_LOG")" = launch ] || fail 'Bionic Chromium was not launched'
 rm -f "$TEST_ROOT/installed/firefox-esr" "$TEST_ROOT/installed/firefox"
 prepare firefox-esr firefox.desktop firefox
 LC_ALL= LC_MESSAGES= LANG=ru_RU.UTF-8 run_app
